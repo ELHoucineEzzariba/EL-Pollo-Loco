@@ -20,17 +20,24 @@ class Chicken extends MovableObject {
 
     startAnimationWithDelay() {
         const delay = Math.random() * 2000;
-        setTimeout(() => this.animate(), delay);
+        this.startTimeout = setTimeout(() => this.animate(), delay);
     }
 
     animate() {
         this.moveLeft();
 
-        setInterval(() => {
+        this.imageInterval = setInterval(() => {
+            if (this.world && this.world.isPaused) return;
             let i = this.currentImage % this.ImagesWalking.length;
             let path = this.ImagesWalking[i];
             this.img = this.imageCache[path];
             this.currentImage++;
         }, 300);
+    }
+
+    stop() {
+        clearTimeout(this.startTimeout);
+        clearInterval(this.moveInterval);
+        clearInterval(this.imageInterval);
     }
 }

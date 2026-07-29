@@ -4,17 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
     <title>EL Pollo Loco</title>
 </head>
 <body onload="init()">
-    
+
     <h1>EL Pollo Loco</h1>
 
+    <div id="game-container">
+        <canvas id="canvas" width="1000" height="600">
+        </canvas>
 
-    <canvas id="canvas" width="1000" height="600">
-    </canvas>
+        <button id="pause-button" class="icon-button" style="display: none;" aria-label="Pause" title="Pause">⏸</button>
+        <button id="mute-button" class="icon-button" style="display: none;" aria-label="Stumm schalten" title="Stumm schalten">🔊</button>
+
+        <div id="start-overlay" class="overlay">
+            <button id="start-button">Start</button>
+        </div>
+
+        <div id="restart-overlay" class="overlay" style="display: none;">
+            <button id="restart-button">Nochmal spielen</button>
+        </div>
+
+        <div id="pause-overlay" class="overlay" style="display: none;">
+            <button id="resume-button">Weiter spielen</button>
+        </div>
+    </div>
 
     <script src="./models/movable-object.class.js"></script>
+    <script src="./models/sound-manager.class.js"></script>
     <script src="./models/character.class.js"></script>
     <script src="./models/chicken.class.js"></script> 
     <script src="./models/endboss.class.js"></script> 
@@ -22,7 +40,8 @@
     <script src="./models/world.class.js"></script> 
     <script src="./models/background-object.class.js"></script>
     <script src="./models/coins.class.js"></script>
-    <script src="./models/bottles.class.js"></script> 
+    <script src="./models/bottles.class.js"></script>
+    <script src="./models/throwable-object.class.js"></script>
     <script src="./models/keyboard.class.js"></script>
     <script src="./models/level.class.js"></script>
     <script src="./levels/level1.js"></script>

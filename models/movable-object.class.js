@@ -24,9 +24,14 @@ class MovableObject{
     moveRight(){}
 
     moveLeft(){
-        setInterval(()=>{
-            this.x -= this.speed;  
+        this.moveInterval = setInterval(()=>{
+            if (this.world && this.world.isPaused) return;
+            this.x -= this.speed;
         },1000 / 60);
+    }
+
+    stop(){
+        clearInterval(this.moveInterval);
     }
 
     isColliding(other) {
@@ -35,5 +40,5 @@ class MovableObject{
                this.y + this.height > other.y &&
                this.y < other.y + other.height;
     }
-    
+
 }
