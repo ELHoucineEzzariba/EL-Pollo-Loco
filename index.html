@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,7 +19,22 @@
         <button id="mute-button" class="icon-button" style="display: none;" aria-label="Stumm schalten" title="Stumm schalten">🔊</button>
 
         <div id="start-overlay" class="overlay">
-            <button id="start-button">Start</button>
+            <div class="start-box">
+                <button id="start-button">Start</button>
+                <p class="steuerung nur-tasten"><kbd>←</kbd> <kbd>→</kbd> laufen <kbd>↑</kbd> springen <kbd>Leertaste</kbd> Flasche werfen</p>
+                <p class="steuerung nur-touch">Sammle Flaschen und wirf sie auf den Endboss.</p>
+            </div>
+        </div>
+
+        <div id="touch-tasten" aria-label="Steuerung">
+            <div>
+                <button type="button" data-taste="left" aria-label="Nach links">◀</button>
+                <button type="button" data-taste="right" aria-label="Nach rechts">▶</button>
+            </div>
+            <div>
+                <button type="button" data-taste="space" aria-label="Flasche werfen"><img src="img/6_salsa_bottle/salsa_bottle.png" alt=""></button>
+                <button type="button" data-taste="up" aria-label="Springen">▲</button>
+            </div>
         </div>
 
         <div id="restart-overlay" class="overlay" style="display: none;">

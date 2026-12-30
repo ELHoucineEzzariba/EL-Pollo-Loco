@@ -11,10 +11,29 @@ function init() {
     document.getElementById('pause-button').addEventListener('click', pauseGame);
     document.getElementById('resume-button').addEventListener('click', resumeGame);
     document.getElementById('mute-button').addEventListener('click', toggleMute);
+    document.querySelectorAll('[data-taste]').forEach(bindTouchButton);
+}
+
+/**
+ * Verbindet eine Touch-Taste mit demselben Keyboard-Objekt wie die Tastatur.
+ * Der Finger wird festgehalten, damit die Taste auch losgelassen wird, wenn er daneben landet.
+ */
+function bindTouchButton(button) {
+    const key = button.dataset.taste;
+    const press = (pressed) => () => { keyboard[key] = pressed; };
+    button.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        button.setPointerCapture(e.pointerId);
+        keyboard[key] = true;
+    });
+    button.addEventListener('pointerup', press(false));
+    button.addEventListener('pointercancel', press(false));
+    button.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 
 function startGame() {
     document.getElementById('start-overlay').style.display = 'none';
+    document.getElementById('game-container').classList.add('laeuft');
     document.getElementById('restart-overlay').style.display = 'none';
     document.getElementById('pause-overlay').style.display = 'none';
     document.getElementById('pause-button').style.display = 'flex';
@@ -28,7 +47,6 @@ function startGame() {
     keyboard = new Keyboard();
     world = new World(canvas, keyboard, showRestartButton, sound);
 
-    console.log('My character is', world.character);
 }
 
 function showRestartButton() {
@@ -60,6 +78,7 @@ function toggleMute() {
 }
 
 window.addEventListener("keydown", (e) => {
+    if (world && !world.gameEnded && [32, 37, 38, 39, 40].includes(e.keyCode)) e.preventDefault();
     if(e.keyCode == 39){
         keyboard.right = true;
     }
